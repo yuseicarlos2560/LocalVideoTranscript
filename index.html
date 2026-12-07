@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Voice Transcript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="workspace">
+    <aside id="playlist-sidebar" class="sidebar" aria-label="Playlists and videos navigation">
+      <div class="sidebar-top">
+        <span class="sidebar-brand">Library</span>
+        <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="playlist-sidebar" title="Collapse sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="m15 6-6 6 6 6"></path>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-section" aria-label="Playlists">
+        <div class="sidebar-section-heading">
+          <h2>Playlists</h2>
+          <span id="playlist-count" class="sidebar-count"></span>
+        </div>
+        <div id="playlist-list" class="playlist-list"></div>
+      </nav>
+
+      <nav class="sidebar-section videos-navigation" aria-label="Videos in selected playlist">
+        <div class="sidebar-section-heading">
+          <h2>Videos</h2>
+          <span id="video-count" class="sidebar-count"></span>
+        </div>
+        <div id="video-list" class="video-list"></div>
+      </nav>
+    </aside>
+
+    <main class="container">
+      <button id="sidebar-open" class="sidebar-open" type="button" aria-label="Open sidebar" aria-expanded="false" aria-controls="playlist-sidebar" title="Open sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="m9 6 6 6-6 6"></path>
+        </svg>
+      </button>
+
+      <section class="video-column" aria-label="Video and title">
+        <section class="video-player">
+          <div id="video-player"></div>
+          <button id="transcript-toggle" class="transcript-toggle" type="button" aria-label="Hide transcript" aria-expanded="true" aria-controls="transcript-panel" title="Hide transcript">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="m9 6 6 6-6 6"></path>
+            </svg>
+          </button>
+        </section>
+
+        <h1 class="video-title">Video Title</h1>
+      </section>
+
+      <aside id="transcript-panel" class="transcript">
+        <h2>Transcript</h2>
+        <p>Transcript will appear here.</p>
+      </aside>
+
+      <section class="parent-notes" aria-label="Parent notes">
+        <div class="tool-bar" role="toolbar" aria-label="Note tools">
+          <button id="pinyin-toggle" class="toolbar-button" type="button" aria-label="Show pinyin" aria-pressed="false" title="Show pinyin">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
+            </svg>
+          </button>
+          <button id="add-note" class="toolbar-button" type="button" aria-label="Add a parent note at the end" title="Add a parent note at the end">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+          </button>
+          <button id="save-notes" class="toolbar-button" type="button" aria-label="Save notes" title="Save notes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 3h12l2 2v16H5zM8 3v6h8V3M8 21v-8h8v8"></path>
+            </svg>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="https://unpkg.com/pinyin-pro@3.29.4"></script>
+  <script src="script.js"></script>
+</body>
+</html>

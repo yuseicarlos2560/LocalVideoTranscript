@@ -1,0 +1,19 @@
+{
+  "notes": {
+    "parent_note_1": {
+      "content": "行为",
+      "child_notes": [
+        "我的行为",
+        "他的行为",
+        "这样行为"
+      ]
+    },
+    "parent_note_2": {
+      "content": "预期",
+      "child_notes": [
+        "我恨预期",
+        "不怕"
+      ]
+    }
+  }
+}
